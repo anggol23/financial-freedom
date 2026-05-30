@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --emerald: #0f6b4a;
+  --emerald-600: #059669;
+  --gold: #C9A94B;
+  --bg: #ffffff;
+  --bg-100: #f8fafc;
+  --text: #0f1724;
+  --heading: #06121a;
+  --muted: #6b7280;
+  --link: var(--emerald-600);
+  --card-bg: #ffffff;
+  --card-text: #0b1220;
+  --glass: rgba(255,255,255,0.6);
+  --muted-border: rgba(15,23,42,0.06);
+  --radius-lg: 1.25rem;
+}
+
+html,body,#__next{height:100%;}
+body{
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  @apply antialiased;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-100) 100%);
+  line-height: 1.6;
+}
+
+/* Utility components */
+.glass{
+  background: var(--glass);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+.card{
+  background: var(--card-bg);
+  color: var(--card-text);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(6,15,20,0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(6,15,20,0.08); }
+
+/* Buttons */
+.btn{ display: inline-flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.6rem 1rem; border-radius:0.9rem; font-weight:600; cursor:pointer; }
+.btn-primary{ background: linear-gradient(90deg,var(--emerald),var(--emerald-600)); color:#fff; }
+.btn-ghost{ background: transparent; border:1px solid var(--muted-border); color:var(--muted); }
+
+/* Inputs */
+.input{ width:100%; padding:0.6rem 0.75rem; border-radius:0.75rem; border:1px solid var(--muted-border); background:transparent; color:var(--text) }
+
+/* Typography helpers */
+h1,h2,h3,h4,h5,h6{ color:var(--heading); margin-top:1.25rem; margin-bottom:0.5rem; line-height:1.2 }
+p{ color:var(--text); margin-top:0.5rem }
+.lead{ font-size:1.05rem; color:var(--muted); }
+a{ color:var(--link); font-weight:600 }
+
+/* Dark mode using class */
+.dark{
+  --glass: rgba(16,24,32,0.45);
+  --bg: #0b1220;
+  --bg-100: #07111a;
+  --text: #e6eef6;
+  --heading: #ffffff;
+  --muted: #9ca3af;
+  --link: #7ee3b1;
+  --card-bg: #0f1724;
+  --card-text: #e6eef6;
+  --muted-border: rgba(255,255,255,0.06);
+}
+.dark body{ color:var(--text) }
+.dark .card{ box-shadow: 0 6px 22px rgba(2,6,23,0.6); }
+
